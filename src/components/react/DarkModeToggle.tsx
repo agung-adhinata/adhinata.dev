@@ -1,8 +1,23 @@
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { CONST_LC_DARK_MODE_KEY } from "@/constants/dark-mode";
 import { useCallback, useSyncExternalStore } from "react";
-import { VisibleContainer } from "./reusable/VisibleContainer";
 
-type DarkModeToggleValue = "light" | "dark" | null;
+type DarkModeToggleValue = "light" | "dark" | null; // null = system prefered
+
+type ThemePreference = "system" | "light" | "dark";
+
+const THEME_OPTIONS: { value: ThemePreference; label: string; icon: string }[] =
+  [
+    { value: "system", label: "System", icon: "monitor" },
+    { value: "light", label: "Light", icon: "light_mode" },
+    { value: "dark", label: "Dark", icon: "dark_mode" },
+  ];
 
 function useLocalStorageDarkMode() {
   const subs = useCallback(
@@ -20,7 +35,7 @@ function useLocalStorageDarkMode() {
 
   const data = useSyncExternalStore(subs, getSnaps, getSnaps);
 
-  const setData = (newData: DarkModeToggleValue | null) => {
+  const setData = (newData: DarkModeToggleValue) => {
     if (!newData) {
       localStorage.removeItem(CONST_LC_DARK_MODE_KEY);
       window.dispatchEvent(
@@ -37,61 +52,55 @@ function useLocalStorageDarkMode() {
   return [data, setData] as const;
 }
 
-const SYSTEM_ICON = "monitor"
-const SYSTEM_DISABLED_ICON = "desktop_access_disabled"
-const LIGHT_ICON = "light_mode"
-const DARK_ICON = "dark_mode"
+function toPreference(value: DarkModeToggleValue): ThemePreference {
+  return value ?? "system";
+}
+
+function toDarkModeValue(preference: ThemePreference): DarkModeToggleValue {
+  return preference === "system" ? null : preference;
+}
+
 export function DarkModeToggle() {
   const [darkMode, setDarkMode] = useLocalStorageDarkMode();
 
-  const isSystem = darkMode != null;
-  const iconCode = !isSystem
-    ? SYSTEM_DISABLED_ICON
-    : darkMode == "light"
-      ? LIGHT_ICON
-      : DARK_ICON;
+  const preference = toPreference(darkMode);
+  const triggerIcon =
+    THEME_OPTIONS.find((option) => option.value === preference)?.icon ??
+    "monitor";
 
-  const handleDarkModeToggle = () => {
-    console.log("test");
-    if (!darkMode) {
-      setDarkMode("dark");
-      return;
-    }
-    if (darkMode == "dark") {
-      setDarkMode("light");
-    }
-    if (darkMode == "light") {
-      setDarkMode("dark");
-    }
-  };
-  const handleToSystemTheme = () => {
-    setDarkMode(null);
+  const handlePreferenceChange = (value: unknown) => {
+    setDarkMode(toDarkModeValue(value as ThemePreference));
   };
 
   return (
-    <div className="flex gap-2 transition-opacity">
-      <button
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label="Select theme"
         className="flex items-center justify-center rounded-xs p-2 transition-colors hover:bg-amber-500 hover:dark:bg-amber-400 hover:dark:text-neutral-900"
-        onClick={() => {
-          handleDarkModeToggle();
-        }}
       >
         <span className="material-symbols-outlined size-6 cursor-pointer select-none">
-          {iconCode}
+          {triggerIcon}
         </span>
-      </button>
-      <VisibleContainer visible={isSystem}>
-        <button
-          className="flex items-center justify-center rounded-xs p-2 transition-colors hover:text-amber-500 hover:dark:text-amber-400"
-          onClick={() => {
-            handleToSystemTheme();
-          }}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup
+          value={preference}
+          onValueChange={handlePreferenceChange}
         >
-          <span className="material-symbols-outlined size-6 cursor-pointer select-none">
-            {SYSTEM_ICON}
-          </span>
-        </button>
-      </VisibleContainer>
-    </div>
+          {THEME_OPTIONS.map((option) => (
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick
+            >
+              <span className="material-symbols-outlined text-base!">
+                {option.icon}
+              </span>
+              {option.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
