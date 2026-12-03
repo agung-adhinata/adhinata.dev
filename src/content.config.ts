@@ -18,5 +18,12 @@ const blog = defineCollection({
       heroImage: image().optional(),
     }),
 });
+const privacyPolicy = defineCollection({
+  loader: glob({
+    base: "./src/content/privacy-policy",
+    pattern: "**/*.{md,mdx}",
+  }),
+  schema: BlogSchema,
+});
 
-export const collections = { blog };
+export const collections = { blog, privacyPolicy };

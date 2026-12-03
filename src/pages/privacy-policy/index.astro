@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import PrivacyPolicyTree from "@/components/PrivacyPolicyTree.astro";
+import { buildPrivacyPolicyTree } from "@/utils/privacyPolicyTree";
+
+const entries = await getCollection("privacyPolicy");
+const policyTree = buildPrivacyPolicyTree(entries);
+---
+
+<PageLayout
+  title="Privacy Policy"
+  description="Privacy policies for our applications, including default local-only behavior and app-specific policies."
+>
+  <h1>Privacy Policy</h1>
+  <p>
+    By default, the apps we created are local-only. However, if an app has an
+    additional specific privacy policy, that app-specific privacy policy is
+    used—please refer to the privacy policy list below for more information.
+  </p>
+
+  <section class="not-prose mt-8" aria-label="Privacy policy list">
+    {
+      policyTree.length > 0 ? (
+        <PrivacyPolicyTree nodes={policyTree} />
+      ) : (
+        <p class="text-sm opacity-70">No privacy policies found.</p>
+      )
+    }
+  </section>
+</PageLayout>

@@ -1,0 +1,22 @@
+---
+import BlogPostLayout from "@/layouts/BlogPostLayout.astro";
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getCollection } from "astro:content";
+export const getStaticPaths = (async () => {
+  const privacyPolicy = await getCollection("privacyPolicy");
+  return privacyPolicy.map((item) => ({
+    params: { slug: item.id },
+    props: item,
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = CollectionEntry<"privacyPolicy">;
+const pp = Astro.props;
+const { Content } = await render(pp);
+---
+
+<BlogPostLayout {...pp.data}>
+  <Content />
+</BlogPostLayout>

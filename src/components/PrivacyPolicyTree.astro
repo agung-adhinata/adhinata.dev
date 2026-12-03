@@ -1,0 +1,52 @@
+---
+import FormattedDate from "@/components/FormattedDate.astro";
+import type { PrivacyPolicyTreeNode } from "@/utils/privacyPolicyTree";
+
+interface Props {
+  nodes: PrivacyPolicyTreeNode[];
+  depth?: number;
+}
+
+const { nodes, depth = 0 } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "flex flex-col gap-2",
+    depth > 0 && "mt-2 ml-2 border-l border-neutral-300 pl-4 dark:border-neutral-700",
+  ]}
+>
+  {
+    nodes.map((node) => {
+      const displayDate = node.entry
+        ? (node.entry.data.updatedDate ?? node.entry.data.pubDate)
+        : undefined;
+
+      return (
+        <li>
+          {node.entry && displayDate ? (
+            <a
+              href={`/privacy-policy/${node.entry.id}/`}
+              class="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-lg px-2 py-1.5 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
+            >
+              <span class="font-medium underline-offset-4 group-hover:underline">
+                {node.entry.data.title}
+              </span>
+              <span class="text-sm opacity-70">
+                <FormattedDate date={displayDate} />
+              </span>
+            </a>
+          ) : (
+            <div class="px-2 py-1 text-sm font-semibold tracking-wide uppercase opacity-75">
+              {node.name}
+            </div>
+          )}
+
+          {node.children.length > 0 && (
+            <Astro.self nodes={node.children} depth={depth + 1} />
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
