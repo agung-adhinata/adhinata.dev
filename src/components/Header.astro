@@ -7,8 +7,9 @@ import MobileMenu from "./react/MobileMenu";
 
 <!-- z-[60] keeps the header above the modal dialog overlay (z-50) so the
      mobile menu trigger and the dark-mode toggle stay usable while open. -->
-<header transition:persist
-  class="sticky top-0 z-[60] flex w-full flex-row  bg-white/70 p-2 backdrop-blur-xl transition-colors dark:bg-neutral-900/70"
+<header
+  transition:persist
+  class="sticky top-0 z-60 flex w-full flex-row bg-white/70 p-2 backdrop-blur-xl transition-colors dark:bg-neutral-900/70"
 >
   <nav class="relative flex min-h-10 grow items-center justify-center">
     <!-- Desktop: the wordmark links home. Hidden below the 640px breakpoint. -->
@@ -23,9 +24,7 @@ import MobileMenu from "./react/MobileMenu";
       <MobileMenu client:load />
     </section>
     <div class="flex gap-4"></div>
-    <section
-      class="absolute top-0 right-0 bottom-0 flex items-center justify-center gap-2"
-    >
+    <section class="absolute top-0 right-0 bottom-0 flex items-center justify-center gap-2">
       <DarkModeToggle client:only="react" />
     </section>
   </nav>

@@ -15,7 +15,18 @@ const __dirname = path.dirname(__filename);
 // https://astro.build/config
 export default defineConfig({
   site: "https://adhinata.dev",
-  integrations: [mdx(), sitemap(), react()],
+  integrations: [
+    (await import("@playform/compress")).default({
+      HTML: {
+        "html-minifier-terser": {
+          removeComments: true,
+        },
+      },
+    }),
+    mdx(),
+    sitemap(),
+    react(),
+  ],
   vite: {
     plugins: [tailwindcss()],
     resolve: {

@@ -15,6 +15,7 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@base-ui/react": "^1.9.0",
+    "@playform/compress": "^0.2.6",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.4.14",
     "class-variance-authority": "^0.7.1",
