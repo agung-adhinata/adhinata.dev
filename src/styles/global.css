@@ -1,9 +1,4 @@
-/* Tailwind v4 entry point — must be the first import. */
 @import "tailwindcss";
-
-/* shadcn primitives. Provides the `data-open`/`data-closed`/... variants and
-   utility definitions used by components/ui/*. Keep in sync when running
-   `npx shadcn add`. */
 @import "shadcn/tailwind.css";
 
 /* Animation utilities (animate-in / fade-in-0 / zoom-in-95) used by the
@@ -15,21 +10,13 @@
 /* Dark mode is driven by the `.dark` class toggled on <html> in HeadContent. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* -------------------------------------------------------------------------- *
- * Design tokens
- *
- * Astro's Fonts API exposes `--font-geist` / `--font-jetbrains-mono` as CSS
- * variables through the <Font /> component in HeadContent.astro. These are the
- * only definitions of --font-sans / --font-mono in the project.
- * -------------------------------------------------------------------------- */
+
 @theme {
   --font-sans: var(--font-geist), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
   --font-heading: var(--font-sans);
 }
 
-/* Semantic tokens that alias the raw palette below. Declared `inline` so
-   utilities resolve the final value instead of nesting var() calls. */
 @theme inline {
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -71,8 +58,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Raw palette — light theme. Left unlayered so component utilities can
-   override it, matching shadcn's generated CSS. */
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -108,7 +94,6 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* Raw palette — dark theme. */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -167,4 +152,18 @@
   font-style: var(--shiki-dark-font-style) !important;
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
 }
