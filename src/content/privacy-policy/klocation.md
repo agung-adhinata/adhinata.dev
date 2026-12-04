@@ -30,10 +30,10 @@ When you start the BLE service or the SPP service, Klocation sends your location
 
 Klocation requests these Android permissions for core features:
 
-- Location (`ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`): These permissions let the app read GPS coordinates, network location, and GNSS data.
-- Bluetooth (`BLUETOOTH_ADVERTISE`, `BLUETOOTH_CONNECT`, `BLUETOOTH`, and `BLUETOOTH_ADMIN`): These permissions let the app advertise the GPS service and connect to external Bluetooth devices.
-- Notifications (`POST_NOTIFICATIONS`): This permission lets the app show the persistent notification for active foreground services.
-- Foreground Services (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, and `FOREGROUND_SERVICE_CONNECTED_DEVICE`): These permissions keep location and Bluetooth services active in the background.
+- Location (coarse and fine): These permissions let the app read GPS coordinates, network location, and GNSS data.
+- Bluetooth: These permissions let the app advertise the GPS service and connect to external Bluetooth devices.
+- Notification: This permission lets the app show the persistent notification for active foreground services.
+- Foreground Services: These permissions keep location and Bluetooth services active in the background.
 
 ## Data Storage, Security, and Retention
 
