@@ -5,6 +5,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Icon, type IconName } from "@/components/react/atom/icon";
 import { CONST_LC_DARK_MODE_KEY } from "@/constants/dark-mode";
 import { useCallback, useSyncExternalStore } from "react";
 
@@ -12,12 +13,15 @@ type DarkModeToggleValue = "light" | "dark" | null; // null = system prefered
 
 type ThemePreference = "system" | "light" | "dark";
 
-const THEME_OPTIONS: { value: ThemePreference; label: string; icon: string }[] =
-  [
-    { value: "system", label: "System", icon: "monitor" },
-    { value: "light", label: "Light", icon: "light_mode" },
-    { value: "dark", label: "Dark", icon: "dark_mode" },
-  ];
+const THEME_OPTIONS: {
+  value: ThemePreference;
+  label: string;
+  icon: IconName;
+}[] = [
+  { value: "system", label: "System", icon: "monitor" },
+  { value: "light", label: "Light", icon: "sun" },
+  { value: "dark", label: "Dark", icon: "moon" },
+];
 
 function useLocalStorageDarkMode() {
   const subs = useCallback(
@@ -78,9 +82,11 @@ export function DarkModeToggle() {
         aria-label="Select theme"
         className="flex items-center justify-center rounded-xs p-2 transition-colors hover:bg-amber-500 hover:dark:bg-amber-400 hover:dark:text-neutral-900"
       >
-        <span className="material-symbols-outlined size-6 cursor-pointer select-none">
-          {triggerIcon}
-        </span>
+        <Icon
+          name={triggerIcon}
+          size={24}
+          className="cursor-pointer select-none"
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup
@@ -93,9 +99,7 @@ export function DarkModeToggle() {
               value={option.value}
               closeOnClick
             >
-              <span className="material-symbols-outlined text-base!">
-                {option.icon}
-              </span>
+              <Icon name={option.icon} size={16} />
               {option.label}
             </DropdownMenuRadioItem>
           ))}

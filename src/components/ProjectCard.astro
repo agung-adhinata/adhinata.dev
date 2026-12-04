@@ -1,4 +1,5 @@
 ---
+import { Icon, type IconName } from "@/components/react/atom/icon";
 import type { Project } from "@/data/projects";
 
 interface Props {
@@ -6,6 +7,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const iconFor = (label: string): IconName => {
+  const lower = label.toLowerCase();
+  if (lower.includes("source") || lower.includes("code")) return "code";
+  if (lower.includes("figma")) return "palette";
+  return "openInNew";
+};
 ---
 
 <!-- Card type sizes intentionally mirror the article's `prose lg:prose-lg` scale:
@@ -52,14 +60,11 @@ const { project } = Astro.props;
           class="inline-flex items-center gap-1 text-neutral-600 underline-offset-4 transition-colors hover:text-amber-600 hover:underline dark:text-neutral-400 dark:hover:text-amber-400"
         >
           <span>{link.label}</span>
-          <span class="material-symbols-outlined text-[1em] leading-none">
-            {link.label.toLowerCase().includes("source") ||
-            link.label.toLowerCase().includes("code")
-              ? "code"
-              : link.label.toLowerCase().includes("figma")
-                ? "palette"
-                : "open_in_new"}
-          </span>
+          <Icon
+            name={iconFor(link.label)}
+            size="1em"
+            className="leading-none"
+          />
         </a>
       ))}
     </div>

@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://adhinata.dev",
   integrations: [mdx(), sitemap(), react()],
   vite: {
     plugins: [tailwindcss()],
@@ -26,21 +26,31 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Geist Sans",
+      name: "Geist",
       cssVariable: "--font-geist",
       provider: fontProviders.fontsource(),
+      weights: ["100 900"],
+      styles: ["normal"],
+      subsets: ["latin"],
       fallbacks: ["sans-serif"],
     },
     {
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
       provider: fontProviders.fontsource(),
+      weights: ["100 800"],
+      styles: ["normal"],
+      subsets: ["latin"],
       fallbacks: ["monospace"],
     },
   ],
   markdown: {
     shikiConfig: {
-      theme: "ayu-dark",
+      themes: {
+        light: "ayu-light",
+        dark: "ayu-dark",
+      },
+      wrap: true,
     },
   },
 });
