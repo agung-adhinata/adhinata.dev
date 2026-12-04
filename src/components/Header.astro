@@ -2,17 +2,25 @@
 import HeaderLink from "./HeaderLink.astro";
 import { DarkModeToggle } from "./react/DarkModeToggle";
 import HeaderIcon from "./react/HeaderIcon";
+import MobileMenu from "./react/MobileMenu";
 ---
 
+<!-- z-[60] keeps the header above the modal dialog overlay (z-50) so the
+     mobile menu trigger and the dark-mode toggle stay usable while open. -->
 <header transition:persist
-  class="sticky top-0 flex w-full flex-row  bg-white/70 p-2 backdrop-blur-xl transition-colors dark:bg-neutral-900/70"
+  class="sticky top-0 z-[60] flex w-full flex-row  bg-white/70 p-2 backdrop-blur-xl transition-colors dark:bg-neutral-900/70"
 >
   <nav class="relative flex min-h-10 grow items-center justify-center">
-    <section class="absolute top-0 bottom-0 left-0 flex items-center gap-4">
+    <!-- Desktop: the wordmark links home. Hidden below the 640px breakpoint. -->
+    <section class="absolute top-0 bottom-0 left-0 hidden items-center gap-4 sm:flex">
       <HeaderIcon client:load />
       <!-- <HeaderLink href="/">Home</HeaderLink> -->
       <HeaderLink href="/blog">Blog</HeaderLink>
       <HeaderLink href="/about">About Me</HeaderLink>
+    </section>
+    <!-- Mobile: the wordmark + chevron open the full-screen menu. -->
+    <section class="absolute top-0 bottom-0 left-0 flex items-center sm:hidden">
+      <MobileMenu client:load />
     </section>
     <div class="flex gap-4"></div>
     <section

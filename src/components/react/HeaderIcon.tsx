@@ -24,14 +24,14 @@ function useIsCompact() {
   return compact;
 }
 
-export default function HeaderIcon() {
-  const compact = useIsCompact();
-
+/**
+ * The wordmark letters plus the DEV badge, without a wrapper element.
+ *
+ * The parent must carry the `group` class so the badge hover styles apply.
+ */
+export function Wordmark({ compact }: { compact: boolean }) {
   return (
-    <a
-      href="/"
-      className="group flex cursor-pointer items-center justify-center font-mono text-xl select-none"
-    >
+    <>
       {FULL_NAME.split("").map((char, i) => {
         const removable = i >= FIRST_REMOVABLE && i <= LAST_REMOVABLE;
 
@@ -65,6 +65,19 @@ export default function HeaderIcon() {
       <span className="flex items-center justify-center rounded-xs bg-black px-1 text-white transition-colors group-hover:bg-amber-500 group-hover:text-black dark:bg-white dark:text-black dark:group-hover:bg-amber-400">
         DEV
       </span>
+    </>
+  );
+}
+
+export default function HeaderIcon() {
+  const compact = useIsCompact();
+
+  return (
+    <a
+      href="/"
+      className="group flex cursor-pointer items-center justify-center font-mono text-xl select-none"
+    >
+      <Wordmark compact={compact} />
     </a>
   );
 }

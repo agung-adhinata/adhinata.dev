@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   ChevronRight,
   Code,
   Construction,
@@ -33,6 +34,8 @@ const ICONS = {
   moon: Moon,
   // Used by the shadcn dropdown-menu primitive.
   chevronRight: ChevronRight,
+  // Mobile header menu trigger.
+  chevronDown: ChevronDown,
   check: Check,
   // Alias kept for internal links that open in a new tab.
   openInNew: ArrowUpRight,

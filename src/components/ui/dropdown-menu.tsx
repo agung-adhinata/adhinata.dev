@@ -30,7 +30,8 @@ function DropdownMenuContent({
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
+        // Above the sticky header (z-[60]) so dropdowns still float over it.
+        className="isolate z-[61] outline-none"
         align={align}
         alignOffset={alignOffset}
         side={side}
