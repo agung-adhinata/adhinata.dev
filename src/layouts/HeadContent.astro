@@ -73,6 +73,12 @@ const { title, description, image = FallbackImage } = Astro.props;
   window.addEventListener("storage", () => {
     appthemeDarkMode.syncDarkMode();
   });
+  // ClientRouter swaps <html> attributes from the incoming page, which has no
+  // `class`, so the `dark` class is dropped on every navigation. Re-apply it
+  // before the browser paints to avoid a flash of the wrong theme.
+  document.addEventListener("astro:after-swap", () => {
+    appthemeDarkMode.syncDarkMode();
+  });
 </script>
 
 <ClientRouter />
