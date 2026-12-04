@@ -57,4 +57,4 @@ When the app changes, we can update this Privacy Policy. If we update this polic
 
 ## Contact
 
-You can send questions about this Privacy Policy to agung@adhinata.dev email.
+You can send questions about this Privacy Policy to agung@adhinata.dev or agung-adhinata@proton.me email.
