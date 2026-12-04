@@ -165,5 +165,5 @@ header {
 }
 
 ::view-transition-group(site-header) {
-  animation: none;
+  animation: both;
 }

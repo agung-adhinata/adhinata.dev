@@ -31,13 +31,13 @@ function useLocalStorageDarkMode() {
     },
     [],
   );
-
+  const getServerSnapshot = () => null;
   const getSnaps = () => {
     const stored = localStorage.getItem(CONST_LC_DARK_MODE_KEY);
     return stored ? (stored as DarkModeToggleValue) : null; // null = system prefered
   };
 
-  const data = useSyncExternalStore(subs, getSnaps, getSnaps);
+  const data = useSyncExternalStore(subs, getSnaps, getServerSnapshot);
 
   const setData = (newData: DarkModeToggleValue) => {
     if (!newData) {
@@ -83,9 +83,14 @@ export function DarkModeToggle() {
         className="flex items-center justify-center rounded-xs p-2 transition-colors hover:bg-amber-500 hover:dark:bg-amber-400 hover:dark:text-neutral-900"
       >
         <Icon
-          name={triggerIcon}
+          name="sun"
           size={24}
-          className="cursor-pointer select-none"
+          className="block cursor-pointer select-none dark:hidden"
+        />
+        <Icon
+          name="moon"
+          size={24}
+          className="hidden cursor-pointer select-none dark:block"
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
